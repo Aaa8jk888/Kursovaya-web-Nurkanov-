@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLife - О сайте</title>
+    <meta name="description" content="Узнайте больше о проекте FitLife, используемых технологиях и контактах для связи">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            color: #1f2937;
+            overflow-x: hidden;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        body.dark-theme {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            color: white;
+        }
+
+        .bg-animation {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            z-index: 0;
+            display: none;
+        }
+
+        body.dark-theme .bg-animation {
+            display: block;
+        }
+
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .bg-circle-1 {
+            top: -10rem;
+            right: -10rem;
+            width: 20rem;
+            height: 20rem;
+            background: linear-gradient(135deg, rgba(52, 211, 153, 0.2) 0%, rgba(59, 130, 246, 0.2) 100%);
+        }
+
+        .bg-circle-2 {
+            bottom: -10rem;
+            left: -10rem;
+            width: 20rem;
+            height: 20rem;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(236, 72, 153, 0.2) 100%);
+            animation-delay: 1s;
+        }
+
+        .bg-circle-3 {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 24rem;
+            height: 24rem;
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(20, 184, 166, 0.1) 100%);
+            animation-delay: 2s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        .header {
+            position: relative;
+            z-index: 10;
+            padding: 1.5rem;
+            background: #f9fafb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        body.dark-theme .header {
+            background: none;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: linear-gradient(135deg, #34d399 0%, #3b82f6 100%);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #34d399, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links a {
+            background: linear-gradient(to right, #34d399, #3b82f6);
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin-left: 1rem;
+        }
+
+        .nav-links a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(52, 211, 153, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section {
+            background: #f9fafb;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-theme .section {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .section h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #1f2937;
+        }
+
+        body.dark-theme .section h2 {
+            color: white;
+        }
+
+        .about-text {
+            font-size: 1.125rem;
+            line-height: 1.6;
+            color: #4b5563;
+            margin-bottom: 1.5rem;
+        }
+
+        body.dark-theme .about-text {
+            color: #cbd5e1;
+        }
+
+        .map-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-theme .map-container {
+            box-shadow: 0 4px 6px -1px rgba(255, 255, 255, 0.1);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 450px;
+            border: 0;
+            display: block;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .tech-card {
+            background: rgba(52, 211, 153, 0.1);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-theme .tech-card {
+            background: rgba(52, 211, 153, 0.2);
+        }
+
+        .tech-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(52, 211, 153, 0.3);
+        }
+
+        .tech-icon {
+            font-size: 2rem;
+            margin-bottom: 0.75rem;
+            color: #34d399;
+        }
+
+        body.dark-theme .tech-icon {
+            color: #6ee7b7;
+        }
+
+        .tech-name {
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+
+        body.dark-theme .tech-name {
+            color: white;
+        }
+
+        .tech-description {
+            font-size: 0.9rem;
+            color: #4b5563;
+            line-height: 1.4;
+        }
+
+        body.dark-theme .tech-description {
+            color: #cbd5e1;
+        }
+
+        .contacts {
+            margin-top: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.125rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: #34d399;
+        }
+
+        body.dark-theme .contact-icon {
+            color: #6ee7b7;
+        }
+
+        .contact-link {
+            color: #1f2937;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            background: rgba(52, 211, 153, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .contact-link:hover {
+            background: rgba(52, 211, 153, 0.2);
+            transform: scale(1.05);
+        }
+
+        body.dark-theme .contact-link {
+            color: #cbd5e1;
+            background: rgba(52, 211, 153, 0.2);
+        }
+
+        body.dark-theme .contact-link:hover {
+            background: rgba(52, 211, 153, 0.3);
+        }
+
+        .theme-toggle {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            z-index: 1000;
+            background: #34d399;
+            border: none;
+            border-radius: 50%;
+            width: 3rem;
+            height: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: #10b981;
+            transform: scale(1.1);
+        }
+
+        body.dark-theme .theme-toggle {
+            background: #3b82f6;
+        }
+
+        body.dark-theme .theme-toggle:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation">
+        <div class="bg-circle bg-circle-1"></div>
+        <div class="bg-circle bg-circle-2"></div>
+        <div class="bg-circle bg-circle-3"></div>
+    </div>
+
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                </svg>
+            </div>
+            <h1 class="logo-text">FitLife</h1>
+        </div>
+        <nav class="nav-links">
+            <a href="main.php">Вернуться назад</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section class="section">
+            <h2>О сайте FitLife</h2>
+            <p class="about-text">
+                FitLife — это ваш персональный помощник в мире здоровья и фитнеса. Мы создали этот проект, чтобы помочь вам отслеживать прогресс, получать персональные рекомендации и поддерживать мотивацию на пути к идеальной форме. Наш сайт объединяет современные технологии и удобный интерфейс, чтобы сделать заботу о себе простой и приятной.
+            </p>
+            <p class="about-text">
+                Мы стремимся вдохновлять людей на здоровый образ жизни, предоставляя инструменты для расчёта ИМТ, анализа сна, шагов и тренировок. Присоединяйтесь к нашему сообществу и начните своё путешествие к лучшей версии себя уже сегодня!
+            </p>
+        </section>
+
+        <section class="section">
+            <h2>Расположение</h2>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2504.3774016881666!2d71.42708047696159!3d51.11994633893358!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x424584180f4d608f%3A0xf8bc2369255634a5!2sLife%20Fitness%20Astana!5e0!3m2!1sru!2skz!4v1749751485976!5m2!1sru!2skz" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Технологии</h2>
+            <p class="about-text">
+                FitLife построен с использованием современных веб-технологий, обеспечивающих высокую производительность, безопасность и удобство использования. Вот основные технологии, которые мы применяем:
+            </p>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-icon">🌐</div>
+                    <div class="tech-name">HTML5</div>
+                    <div class="tech-description">Структурная основа сайта, обеспечивающая семантическую разметку и доступность.</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">🎨</div>
+                    <div class="tech-name">CSS3</div>
+                    <div class="tech-description">Используется для стилизации, анимаций и адаптивного дизайна под все устройства.</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">💻</div>
+                    <div class="tech-name">JavaScript (ES6+)</div>
+                    <div class="tech-description">Обеспечивает интерактивность, включая переключение тем и динамическое обновление контента.</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">🐘</div>
+                    <div class="tech-name">PHP 8</div>
+                    <div class="tech-description">Серверная логика для обработки данных, аутентификации и интеграции с базой данных.</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">📊</div>
+                    <div class="tech-name">MySQL 8</div>
+                    <div class="tech-description">Надёжная база данных для хранения пользовательских данных и статистики.</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">🧩</div>
+                    <div class="tech-name">ООП</div>
+                    <div class="tech-description">Объектно-ориентированное программирование для модульной и масштабируемой структуры кода.</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">🔗</div>
+                    <div class="tech-name">API</div>
+                    <div class="tech-description">Интеграция с внешними сервисами для расширения функциональности, например, искусственный интеллект</div>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">🔐</div>
+                    <div class="tech-name">Регистрация и авторизация</div>
+                    <div class="tech-description">Безопасный доступ к веб приложению и его функциям</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Контакты</h2>
+            <div class="contacts">
+                <div class="contact-item">
+                    <span class="contact-icon">📧</span>
+                    <a href="mailto:support@fitlife.com" class="contact-link">support@fitlife.com</a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <a href="tel:+77171234567" class="contact-link">+7 (717) 123-45-67</a>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">📍</span>
+                    <span>Астана, ул. Кунаева, 12/1</span>
+                </div>
+                <div class="contact-item">
+                    <span class="contact-icon">⏰</span>
+                    <span>Пн-Пт: 9:00–18:00, Сб: 10:00–14:00</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <button class="theme-toggle" id="themeToggle" title="Переключить тему">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+    </button>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            if (document.body.classList.contains('dark-theme')) {
+                themeToggle.innerHTML = `
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="23"/>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                        <line x1="1" y1="12" x2="3" y2="12"/>
+                        <line x1="21" y1="12" x2="23" y2="12"/>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                    </svg>
+                `;
+            } else {
+                themeToggle.innerHTML = `
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

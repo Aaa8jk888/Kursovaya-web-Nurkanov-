@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>FitLife - Ядро</title>
+  <style>
+    html, body {
+      margin: 0;
+      overflow: hidden;
+      background: radial-gradient(ellipse at center, #000 0%, #0a0a0a 100%);
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+    }
+
+    canvas {
+      display: block;
+    }
+
+    .label {
+      position: absolute;
+      color: #00ffee;
+      font-weight: 600;
+      font-size: 20px;
+      pointer-events: none;
+      text-shadow: 0 0 10px #00ffee, 0 0 20px #00ffee;
+      transition: transform 0.2s ease;
+      mix-blend-mode: screen;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Надписи -->
+  <div class="label" id="label1">Здоровье</div>
+  <div class="label" id="label2">Спорт</div>
+  <div class="label" id="label3">Дисциплина</div>
+
+  <!-- Three.js -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
+  <script>
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.z = 4;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+    document.body.appendChild(renderer.domElement);
+
+    const sphereGeometry = new THREE.SphereGeometry(1.2, 128, 128);
+    const sphereMaterial = new THREE.MeshStandardMaterial({
+      color: 0x00ffee,
+      metalness: 0.7,
+      roughness: 0.1,
+      emissive: 0x00ffee,
+      emissiveIntensity: 0.5
+    });
+    const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
+    scene.add(sphere);
+
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
+    scene.add(ambientLight);
+
+    const pointLight = new THREE.PointLight(0x00ffee, 2, 10);
+    pointLight.position.set(2, 2, 2);
+    scene.add(pointLight);
+
+    const auraGeometry = new THREE.SphereGeometry(1.3, 64, 64);
+    const auraMaterial = new THREE.MeshBasicMaterial({
+      color: 0x00ffee,
+      transparent: true,
+      opacity: 0.08,
+      side: THREE.BackSide
+    });
+    const aura = new THREE.Mesh(auraGeometry, auraMaterial);
+    scene.add(aura);
+
+    // Надписи вокруг ядра
+    const labels = [
+      { id: "label1", angle: 0 },
+      { id: "label2", angle: 120 },
+      { id: "label3", angle: 240 },
+    ];
+
+    function updateLabels() {
+      const time = Date.now() * 0.001;
+      labels.forEach((label, i) => {
+        const angle = time + (i * 2);
+        const radius = 2.2;
+        const x = radius * Math.cos(angle);
+        const y = radius * Math.sin(angle);
+        const vector = new THREE.Vector3(x, y, 0);
+        vector.project(camera);
+
+        const el = document.getElementById(label.id);
+        const halfW = window.innerWidth / 2;
+        const halfH = window.innerHeight / 2;
+
+        el.style.transform = `translate(-50%, -50%) translate(${vector.x * halfW + halfW}px, ${-vector.y * halfH + halfH}px)`;
+      });
+    }
+
+    let exploded = false;
+
+    function animate() {
+      requestAnimationFrame(animate);
+
+      if (!exploded) {
+        sphere.rotation.y += 0.005;
+        aura.scale.setScalar(1.3 + Math.sin(Date.now() * 0.002) * 0.05);
+      }
+
+      updateLabels();
+      renderer.render(scene, camera);
+    }
+
+    animate();
+
+    // Адаптация
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // 🚀 ВЗРЫВ при клике
+    function explodeAndRedirect() {
+      if (exploded) return;
+      exploded = true;
+
+      // Анимация взрыва
+      const duration = 1000;
+      const startTime = performance.now();
+
+      function explodeStep(time) {
+        const t = Math.min(1, (time - startTime) / duration);
+        const scale = 1 + t * 8;
+        const fade = 1 - t;
+
+        sphere.scale.set(scale, scale, scale);
+        sphereMaterial.opacity = fade;
+        sphereMaterial.transparent = true;
+        auraMaterial.opacity = fade * 0.1;
+
+        labels.forEach(lbl => {
+          const el = document.getElementById(lbl.id);
+          el.style.opacity = fade;
+        });
+
+        if (t < 1) {
+          requestAnimationFrame(explodeStep);
+        } else {
+          window.location.href = "main.php"; 
+        }
+      }
+
+      requestAnimationFrame(explodeStep);
+    }
+
+    // Клик по ядру
+    window.addEventListener("click", explodeAndRedirect);
+  </script>
+</body>
+</html>
